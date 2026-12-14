@@ -13,6 +13,9 @@ import {
   Mouse,
   X,
   Plus,
+  Phone,
+  Mail,
+  Camera,
 } from "lucide";
 import { spices } from "./catalog";
 const $ = (selector) => document.querySelector(selector);
@@ -136,6 +139,9 @@ createIcons({
     Mouse,
     X,
     Plus,
+    Phone,
+    Mail,
+    Camera,
   },
 });
 

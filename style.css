@@ -306,11 +306,24 @@ summary {
   font-weight: 650;
 }
 .site-footer {
-  background: var(--ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--ink), #0b2c1a);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px 32px;
   padding: 36px var(--pad) 20px;
+}
+.footer-watermark {
+  position: absolute;
+  z-index: -1;
+  inset: auto 3% -12% auto;
+  width: clamp(260px, 44vw, 680px);
+  height: auto;
+  filter: url(#whiteLogo);
+  opacity: 0.09;
+  pointer-events: none;
 }
 .footer-brand {
   font-size: 24px;
@@ -346,8 +359,19 @@ summary {
   overflow-wrap: anywhere;
 }
 .footer-contact a {
+  gap: 8px;
+  font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.footer-contact svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: #ffc454;
+}
+.footer-contact a span {
+  min-width: 0;
 }
 .site-footer :is(a, button):hover {
   color: #ffc454;
@@ -364,13 +388,28 @@ summary {
 @media (max-width: 740px) {
   .site-footer {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    gap: 12px;
+    padding-top: 24px;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .footer-watermark {
+    inset: -10px -22px auto auto;
+    width: clamp(170px, 48vw, 260px);
+    opacity: 0.13;
+  }
+  .footer-contact {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(10px, 4vw, 22px);
+  }
+  .footer-contact h2,
+  .footer-contact a[href^="mailto:"] {
+    grid-column: 1 / -1;
   }
   .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 24px;
+    gap: 0 20px;
+    font-size: 14px;
   }
 }
 dialog {
