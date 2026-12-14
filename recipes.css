@@ -281,9 +281,6 @@ dialog {
   #combos > p {
     text-align: center;
   }
-  footer {
-    padding-bottom: 74px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
