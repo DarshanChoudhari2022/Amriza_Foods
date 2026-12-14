@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="/logo.webp" />
+    <title>Amriza | Order inbox</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <style>
+      body {
+        font: 16px/1.55 system-ui;
+        color: #15472c;
+        background: #fff7e8;
+        margin: 6vh auto;
+        padding: 0 18px;
+        max-width: 820px;
+      }
+      article {
+        background: white;
+        border-radius: 18px;
+        padding: 20px;
+        margin: 20px 0;
+        overflow-wrap: anywhere;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        padding: 10px;
+        border: 1px solid #15472c;
+        border-radius: 10px;
+        margin: 4px;
+      }
+      button {
+        background: #15472c;
+        color: white;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      h1 {
+        letter-spacing: -0.05em;
+      }
+      label {
+        display: block;
+      }
+      input[type="number"] {
+        width: 86px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      #inventory div {
+        padding: 10px 0;
+        border-bottom: 1px solid #15472c33;
+      }
+      small {
+        display: block;
+        margin-top: 16px;
+      }
+      article p {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Amriza · Order inbox</h1>
+    <form>
+      <input
+        type="password"
+        aria-label="Admin token"
+        placeholder="Admin token"
+        autocomplete="off"
+        required
+      /><button>Open inbox</button>
+    </form>
+    <section hidden>
+      <details>
+        <summary>Inventory · adjust available pouches</summary>
+        <div id="inventory"></div>
+      </details>
+      <small
+        >Enter agreed delivery fees before confirmation. Payment records are
+        manual. No funds move here.</small
+      ><br />
+      <button id="prev">Previous</button><button id="next">Next</button
+      ><button id="refresh">Refresh</button><button id="exit">Sign out</button>
+    </section>
+    <p role="status"></p>
+    <main></main>
+    <script type="module" src="/inbox.js"></script>
+  </body>
+</html>

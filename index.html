@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/logo.webp" />
+    <title>Amriza — Flavours of India | Shop Indian Spices</title>
+    <meta
+      name="description"
+      content="Explore Amriza Indian spices, from aromatic garam masala to golden turmeric, red chilli and coriander powder."
+    />
+    <link rel="preload" href="/0.webp" as="image" />
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute; width: 0; height: 0"
+      aria-hidden="true"
+    >
+      <filter id="whiteLogo" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          values="0 0 0 0 1  -0.5 0 0 0 1.05  -1 0 0 0 1.08  0 0 -1.3 1.26 0"
+        />
+      </filter>
+    </svg>
+    <header>
+      <a href="#home" aria-label="Amriza home"
+        ><img class="logo" src="/logo.webp" alt="Amriza"
+      /></a>
+      <nav>
+        <a href="#home">Flavours</a><a href="#combos">Combos</a
+        ><a href="#shop">Shop</a><a href="#box">Build a Box</a>
+      </nav>
+      <div class="tools">
+        <button id="search" aria-label="Search spices">
+          <i data-lucide="search"></i></button
+        ><button class="pill" id="cart">
+          <i data-lucide="shopping-bag"></i> Cart <b>0</b
+          ><span class="cost"></span></button
+        ><button id="menu" aria-label="Open navigation">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main id="home">
+      <section
+        class="hero"
+        aria-label="Featured flavours"
+        aria-roledescription="carousel"
+      >
+        <div class="halo" aria-hidden="true"></div>
+        <div id="fan"></div>
+        <div class="caption">
+          <div class="arrows">
+            <button data-dir="-1" aria-label="Previous spice">
+              <i data-lucide="arrow-left"></i></button
+            ><button data-dir="1" aria-label="Next spice">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <h1><button id="featured">Garam Masala</button></h1>
+          <button id="heroBuy">Shop now</button>
+        </div>
+        <a href="#explore" class="scroll"
+          ><i data-lucide="arrow-down"></i> Scroll to explore</a
+        >
+        <div class="counter">
+          <span aria-hidden="true">01</span><button id="auto"></button>
+        </div>
+      </section>
+      <div class="ribbon"></div>
+      <section id="explore" aria-label="Explore the spices">
+        <div class="stage">
+          <div id="particles"></div>
+          <div id="packs"></div>
+          <div class="description">
+            <div class="eyebrow">Inside the pouch</div>
+            <h2></h2>
+            <p></p>
+            <button class="pill" id="view">
+              View spice <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <div class="steps"></div>
+          <a href="#shop" class="skip">Skip to shop ↓</a>
+        </div>
+      </section>
+      <section class="block" id="shop">
+        <div class="eyebrow">The collection</div>
+        <h2>Shop our spices</h2>
+        <div class="filters">
+          <button data-filter="all" aria-pressed="true">All spices</button
+          ><button data-filter="blends">Blends</button
+          ><button data-filter="single">Single spices</button
+          ><button data-filter="saved">Saved</button
+          ><select aria-label="Sort products">
+            <option value="0">Featured</option>
+            <option value="1">Price ↑</option>
+            <option value="-1">Price ↓</option>
+          </select>
+        </div>
+        <div class="grid"></div>
+      </section>
+      <section class="block" id="combos">
+        <div class="eyebrow">Recipe combos</div>
+        <h2>Cook your favourites</h2>
+        <p>
+          Pick a dish and get the spices for it. We apply the best combo savings
+          automatically, even when you add pouches individually.
+        </p>
+        <div class="recipes"></div>
+      </section>
+      <section class="block" id="box">
+        <div>
+          <div class="eyebrow">Your selection</div>
+          <h2>Build a box</h2>
+          <p>
+            Choose any four 100 g pouches. Mix your favourites or stock up on
+            one spice.
+          </p>
+          <div id="slots"></div>
+        </div>
+        <div id="choices"></div>
+      </section>
+      <section id="story" class="block">
+        <img
+          loading="lazy"
+          class="storyArt"
+          src="/hero.webp"
+          alt="Garam masala with cinnamon, chilli and star anise"
+        />
+        <div class="storyCopy">
+          <div class="eyebrow">Our story</div>
+          <h2>Rooted in Indian kitchens.</h2>
+          <p>
+            For us, the smell of home starts with spices hitting a hot pan.
+            Amriza began with a simple idea – to bring that familiar flavour to
+            everyday cooking, from a quick weekday dal to a family feast.
+          </p>
+          <a href="#shop" class="pill">Explore the collection →</a>
+        </div>
+      </section>
+      <section id="faq" class="block">
+        <h2>Common questions</h2>
+        <details>
+          <summary>Which spices should I start with?</summary>
+          Turmeric, chilli and coriander form a versatile base for everyday
+          curries. Finish with garam masala for a warm, fragrant lift.
+        </details>
+        <details>
+          <summary>How should I store my spices?</summary>
+          Seal the pouch after each use and store in a cool, dry cupboard away
+          from sunlight. Always use a dry spoon.
+        </details>
+        <details>
+          <summary>How does checkout work?</summary>
+          <span id="policy"
+            >Checkout is in preview mode. No payments or deliveries are
+            processed.</span
+          >
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="#home">© Amriza Foods</a><button id="orders">My orders</button
+      ><a href="#story">Our Story</a><a href="#faq">FAQs</a
+      ><a href="#home">Back to top ↑</a>
+    </footer>
+    <dialog aria-label="Shop">
+      <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      <div id="panel"></div>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

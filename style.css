@@ -1,0 +1,517 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --green: #1b7031;
+  --ink: #103e24;
+  --paper: #fff7e8;
+  --orange: #ed6125;
+  --pad: 7vw;
+  --head: clamp(78px, 10.8svh, 104px);
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+}
+button,
+a,
+summary {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+a:hover,
+button:hover {
+  color: var(--orange);
+}
+svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+header,
+footer,
+.tools,
+nav,
+.pill,
+.eyebrow,
+.controls,
+.scroll,
+.ribbon,
+.row,
+.steps {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  height: var(--head);
+}
+.tools {
+  gap: 26px;
+}
+#menu {
+  display: none;
+}
+.pill {
+  border-radius: 40px;
+  gap: 24px;
+  justify-content: center;
+  background: var(--green);
+  color: white;
+  padding: 18px 30px;
+  width: fit-content;
+  font-weight: 650;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.pill:hover {
+  background: #104d22;
+  color: white;
+  transform: translateY(-2px);
+}
+#cart {
+  padding: 12px 18px;
+  gap: 10px;
+  font-size: 15px;
+}
+#cart b {
+  border-radius: 50%;
+  background: #fff5dc;
+  color: var(--green);
+  min-width: 21px;
+  line-height: 21px;
+  font-size: 12px;
+}
+#cart svg {
+  width: 19px;
+}
+.eyebrow,
+.scroll,
+.skip {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.17em;
+  font-weight: 750;
+  gap: 12px;
+}
+.eyebrow {
+  color: var(--green);
+}
+h1,
+h2,
+h3 {
+  font-family: Fraunces, Georgia, serif;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.02;
+}
+p {
+  font-size: clamp(17px, 1.32vw, 22px);
+  line-height: 1.6;
+  color: #4a5044;
+  max-width: 24em;
+  margin: 0 0 30px;
+}
+.steps button,
+.round,
+#close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #15472c63;
+  color: var(--ink);
+}
+.round:hover {
+  background: var(--green);
+  color: white;
+}
+.ribbon {
+  background: #12552d;
+  color: #fff3df;
+  height: 60px;
+  justify-content: space-evenly;
+  font: 500 clamp(16px, 1.5vw, 24px) Fraunces;
+  white-space: nowrap;
+  overflow: hidden;
+  gap: 2vw;
+}
+.ribbon svg {
+  width: 22px;
+  color: #efb342;
+}
+#explore {
+  height: 350svh;
+}
+.stage {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-left: 55%;
+  color: var(--paper);
+  transition: background 0.45s;
+}
+.stage .eyebrow,
+.stage p,
+footer {
+  color: var(--paper);
+}
+.stage .pill {
+  background: var(--paper);
+  color: var(--ink);
+}
+.description {
+  position: relative;
+  width: 85%;
+}
+h2 {
+  font-size: clamp(42px, 5.6vw, 100px);
+  margin: 18px 0 28px;
+}
+#packs,
+#particles {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  pointer-events: none;
+}
+.pack {
+  position: absolute;
+  left: 28%;
+  top: 50%;
+  height: min(65svh, 45vw);
+  aspect-ratio: 0.68;
+  transform-style: preserve-3d;
+}
+.pack img {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+.pack img:first-child {
+  transform: translateZ(-14px);
+  filter: brightness(0.58);
+}
+.pack:before {
+  content: "";
+  position: absolute;
+  inset: 5% 2%;
+  background: #271908;
+  transform: translateZ(-7px);
+}
+#particles i {
+  position: absolute;
+  top: 50%;
+  left: 28%;
+  color: #ffcc77;
+  font-style: normal;
+}
+.steps,
+.skip {
+  position: absolute;
+  bottom: 5%;
+  gap: 12px;
+}
+.steps {
+  left: 10%;
+}
+.steps button {
+  color: inherit;
+  border-color: #fff6;
+}
+.steps .active {
+  color: var(--ink);
+  background: var(--paper);
+}
+.block {
+  padding: 90px var(--pad);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2vw;
+}
+.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.card img {
+  height: 75%;
+  transition: transform 0.35s;
+}
+.card:hover img {
+  transform: rotate(-6deg) scale(1.06);
+}
+.photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.9;
+  background: #f5e7cb;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.photo img {
+  grid-area: 1/1;
+  min-height: 0;
+  max-width: 90%;
+  object-fit: contain;
+}
+h3 {
+  font-size: clamp(20px, 1.8vw, 32px);
+  letter-spacing: -0.035em;
+}
+.row {
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+}
+#story {
+  text-align: center;
+  background: #fae9c8;
+}
+#story p {
+  max-width: 680px;
+  margin: auto;
+}
+#story .eyebrow {
+  justify-content: center;
+}
+details {
+  border-bottom: 1px solid #16462642;
+  line-height: 1.7;
+  padding: 18px 0;
+}
+summary {
+  font-size: 19px;
+  font-weight: 650;
+}
+footer {
+  background: var(--ink);
+}
+dialog {
+  margin: auto 0 auto auto;
+  width: min(460px, 100%);
+  max-width: 100%;
+  max-height: none;
+  height: 100dvh;
+  padding: 62px 28px;
+  background: var(--paper);
+  border: 0;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #102b1b80;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+dialog h2 {
+  font-size: 38px;
+}
+dialog p {
+  font-size: 16px;
+}
+dialog .pill {
+  width: 100%;
+  margin-top: 20px;
+}
+dialog .row {
+  border-bottom: 1px solid #0002;
+  padding: 12px 0;
+}
+.row img {
+  width: 60px;
+}
+.item {
+  flex: 1;
+  text-align: left;
+  display: block;
+}
+.detail {
+  display: block;
+  height: 32svh;
+  margin: auto;
+}
+input {
+  font: inherit;
+  padding: 14px;
+  border: 1px solid #15472c77;
+  border-radius: 8px;
+  width: 100%;
+  margin: 6px 0 16px;
+}
+@media (max-width: 950px) {
+  :root {
+    --pad: 5vw;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --head: 70px;
+    --pad: 6vw;
+  }
+  #cart {
+    font-size: 0;
+    gap: 5px;
+    padding: 8px 12px;
+  }
+  .eyebrow {
+    justify-content: center;
+    font-size: 10px;
+    gap: 8px;
+  }
+  p {
+    font-size: 15px;
+    margin: 0 auto 17px;
+    max-width: 85vw;
+  }
+  .pill {
+    padding: 13px 23px;
+    font-size: 14px;
+    margin: auto;
+    gap: 16px;
+  }
+  .ribbon {
+    height: 48px;
+    gap: 20px;
+    justify-content: flex-start;
+    padding-left: 18px;
+  }
+  .ribbon svg {
+    flex-shrink: 0;
+  }
+  .stage {
+    padding: 0;
+    text-align: center;
+    align-items: start;
+  }
+  .description {
+    margin: 49svh auto 0;
+    width: 92%;
+  }
+  .stage h2 {
+    font-size: 10vw;
+    margin: 12px 0;
+  }
+  .pack {
+    height: 37svh;
+    left: 50%;
+    top: 25%;
+  }
+  #particles i {
+    left: 50%;
+    top: 25%;
+  }
+  .steps,
+  .skip {
+    bottom: 3%;
+    gap: 6px;
+  }
+  .steps {
+    left: 5%;
+  }
+  .steps button {
+    width: 34px;
+    height: 34px;
+  }
+  .skip {
+    right: 5%;
+    font-size: 10px;
+    line-height: 34px;
+  }
+  .block {
+    padding: 54px var(--pad);
+  }
+  .grid {
+    gap: 20px 12px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  .grid .row {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .round {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 620px) {
+  :root {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  #explore {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    min-height: 740px;
+  }
+}
+.pack img {
+  inset: 0;
+}
+.pack:before {
+  inset: 7% 6%;
+}
+#cart.floating {
+  position: fixed;
+  right: 4vw;
+  bottom: 24px;
+  box-shadow: 0 6px 24px #082d2233;
+  border: 1px solid #fffa;
+}
+@media (max-width: 740px) {
+  .pack {
+    height: min(37svh, 80vw);
+  }
+  .stage {
+    min-height: 650px;
+  }
+  .stage h2 {
+    font-size: min(10vw, 47px);
+  }
+}
+@media (max-height: 620px) and (max-width: 740px) {
+  .description {
+    margin-top: 330px;
+  }
+  .pack {
+    height: 240px;
+  }
+}
